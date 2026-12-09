@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Love Birds Cafe | Smart QR Restaurant</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--gold:#e8b83f;--gold2:#ffd76a;--muted:#a5a5a5;--line:#2b2b2b;--green:#62c58a;--red:#ed7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f4eb;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;padding-bottom:86px}
+button,input{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;padding:18px 16px 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:21px;background:linear-gradient(145deg,#272014,#101010)}.brand h1{font-size:17px;margin:0;letter-spacing:.4px}.brand small{color:var(--muted);font-size:11px}.pill{border:1px solid #59471f;color:var(--gold2);background:#211b0d;padding:7px 10px;border-radius:30px;font-size:11px;white-space:nowrap}
+.screen{display:none;animation:fade .22s ease}.screen.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(120deg,#241d10,#121212 62%);border:1px solid #49391c;border-radius:20px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:22px;top:8px;font-size:90px;color:#e8b83f13}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.hero h2{font-family:Georgia,serif;font-size:27px;margin:8px 0}.hero p{color:#c2bba9;margin:0;font-size:13px}.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;color:#e8dfc8;font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:22px 0 12px}.section-head h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:12px}.search{width:100%;background:#151515;border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:white;outline:none;margin-bottom:12px}.search:focus{border-color:var(--gold)}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}.chip{white-space:nowrap;background:#171717;color:#c8c8c8;border:1px solid #303030;padding:8px 14px;border-radius:30px;font-size:12px}.chip.active{background:var(--gold);color:#17120a;border-color:var(--gold);font-weight:700}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.food{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}.food img{width:100%;height:118px;object-fit:cover;display:block;background:#222}.food-body{padding:11px}.food h4{margin:0 0 5px;font-size:14px}.food-foot{display:flex;justify-content:space-between;align-items:center;gap:6px}.price{color:var(--gold2);font-weight:700;font-size:14px}.add{border:1px solid var(--gold);color:var(--gold);background:#201a0d;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700}.add:disabled{opacity:.45;cursor:not-allowed}.stockout{color:var(--red);font-size:10px;font-weight:800;letter-spacing:.5px}
+.orderbar{position:sticky;bottom:82px;margin-top:16px;background:linear-gradient(100deg,#e7b73e,#f6d77e);color:#17120a;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 25px #0009}.orderbar strong{font-size:14px}.darkbtn{background:#111;color:var(--gold2);border:0;border-radius:9px;padding:10px 14px;font-weight:700;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:13px}.card h3,.card h4{margin:0 0 12px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.gold{color:var(--gold2)}.big{font-size:27px;font-weight:800}.trackline{display:flex;justify-content:space-between;gap:4px;margin:20px 0 8px}.step{flex:1;text-align:center;font-size:10px;color:#777}.dot{width:28px;height:28px;border-radius:50%;margin:0 auto 7px;border:1px solid #555;display:grid;place-items:center}.step.done{color:var(--gold2)}.step.done .dot{background:var(--gold);color:#16110a;border-color:var(--gold);font-weight:900}
+.action{width:100%;padding:12px;border-radius:10px;border:1px solid #57451e;background:#211b0d;color:var(--gold2);font-weight:700;margin-top:9px}.action.primary{background:var(--gold);color:#17120a;border-color:var(--gold)}.notice{display:none;margin-top:10px;padding:11px;border-radius:10px;background:#1e2a20;border:1px solid #31583a;color:#b8f0c5;font-size:12px}.wifi{font-size:13px;line-height:1.9;color:#ddd}
+.billline{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #292929;font-size:13px}.billline:last-child{border:0}.billtotal{font-size:19px;font-weight:800;color:var(--gold2)}.paygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pay{background:#1c1c1c;color:#eee;border:1px solid #383838;padding:13px 5px;border-radius:10px;font-size:12px}.pay.selected{border-color:var(--gold);color:var(--gold2);background:#241d0e}
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.lane{background:#111;border:1px solid var(--line);border-radius:13px;padding:9px;min-width:0}.lane h4{font-size:11px;letter-spacing:1px;color:var(--gold);margin:3px 0 10px}.ticket{background:#1c1c1c;border:1px solid #333;border-radius:10px;padding:10px;margin-bottom:8px;font-size:11px}.ticket b{display:block;font-size:13px;margin-bottom:5px}.ticket p{margin:4px 0;color:#c4c4c4}.ticket button{width:100%;border:0;background:#342a13;color:var(--gold2);padding:7px;border-radius:7px;font-size:10px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#171717;border:1px solid var(--line);padding:14px;border-radius:13px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:22px;margin-top:6px;color:var(--gold2)}
+.chart{height:145px;display:flex;align-items:end;gap:8px;padding:12px 4px 0;border-bottom:1px solid #444}.barwrap{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;gap:5px}.bar{background:linear-gradient(#f5d36e,#a8791d);border-radius:5px 5px 0 0;min-height:5px}.barwrap small{font-size:9px;color:#999}
+.dishrow,.stockrow,.liverow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #292929;font-size:12px}.dishrow:last-child,.stockrow:last-child,.liverow:last-child{border:0}.toggle{width:39px;height:22px;border:0;border-radius:30px;background:#555;position:relative}.toggle:after{content:"";position:absolute;width:16px;height:16px;top:3px;left:3px;background:white;border-radius:50%;transition:.2s}.toggle.on{background:#8d6a1d}.toggle.on:after{left:20px;background:#ffe39a}
+.stars{color:var(--gold);letter-spacing:4px;font-size:28px}.review{text-align:center;padding:30px 15px}.review h2{font-family:Georgia,serif;font-size:28px;margin:10px 0}.review p{color:var(--muted);font-size:13px}
+.bottomnav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#101010f5;border-top:1px solid #302817;display:flex;justify-content:space-around;padding:9px 3px max(10px,env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.navbtn{background:none;border:0;color:#8c8c8c;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;min-width:0;flex:1}.navbtn span{font-size:18px}.navbtn.active{color:var(--gold2)}
+.toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#f0c451;color:#17120a;padding:11px 16px;border-radius:30px;font-size:12px;font-weight:700;z-index:20;display:none;white-space:nowrap;box-shadow:0 6px 25px #0009}
+@media(min-width:700px){.menu-grid{grid-template-columns:repeat(3,1fr)}.food img{height:155px}.stats{grid-template-columns:repeat(4,1fr)}.shell{padding-top:28px}.hero h2{font-size:34px}}
+@media(max-width:360px){.navbtn{font-size:8px}.navbtn span{font-size:16px}.kanban{gap:5px}.lane{padding:6px}.ticket{padding:7px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><div class="logo">♡</div><div><h1>LOVE BIRDS CAFE</h1><small>SMART DINING EXPERIENCE</small></div></div>
+ <div class="pill">● OPEN TILL 11 PM</div>
+</header>
+
+<section id="menu" class="screen active">
+ <div class="hero"><div class="eyebrow">A little love in every bite</div><h2>Welcome to Love Birds</h2><p>Good food. Golden moments. Made fresh for you.</p><div class="meta"><span>⌖ Table 05</span><span>★ 4.7 Rating</span><span>Open till 11 PM</span></div></div>
+ <input id="search" class="search" placeholder="⌕  Search your favourite dish..." oninput="renderMenu()">
+ <div class="chips" id="categories">
+  <button class="chip active" onclick="setCategory('All',this)">All</button><button class="chip" onclick="setCategory('Starters',this)">Starters</button><button class="chip" onclick="setCategory('Mains',this)">Mains</button><button class="chip" onclick="setCategory('Drinks',this)">Drinks</button>
+ </div>
+ <div class="section-head"><h3>Our Menu</h3><span class="muted">Freshly prepared for you</span></div>
+ <div class="menu-grid" id="menuGrid"></div>
+ <div class="orderbar"><div><strong id="cartCount">0 items</strong><div style="font-size:11px;margin-top:3px" id="cartTotal">Total: Rs 0</div></div><button class="darkbtn" onclick="go('bill')">VIEW ORDER →</button></div>
+</section>
+
+<section id="tracking" class="screen">
+ <div class="hero"><div class="eyebrow">Your order is in good hands</div><h2>Order Tracking</h2><p>Relax. We're preparing something delicious.</p></div>
+ <div class="card"><div class="row"><div><span class="muted">ORDER NUMBER</span><div class="big gold">#128</div></div><div style="text-align:right"><span class="muted">ESTIMATED TIME</span><div class="big" id="timer">14:59</div></div></div>
+ <div class="trackline"><div class="step done"><div class="dot">✓</div>Received</div><div class="step" id="prepStep"><div class="dot">2</div>Preparing</div><div class="step" id="servedStep"><div class="dot">3</div>Served</div></div><p class="muted" style="text-align:center">Order Received ✓</p></div>
+ <div class="card"><h3>Need assistance?</h3><button class="action primary" onclick="showNotice('waiterNotice','Waiter is on the way - Table 05')">♧ &nbsp; Call Waiter</button><div id="waiterNotice" class="notice"></div><button class="action" onclick="showNotice('wifiNotice','')">⌁ &nbsp; Free WiFi Details</button><div id="wifiNotice" class="notice wifi">Network: <b>LoveBirds-Guest</b><br>Password: <b>lovebirds123</b><br><button class="action" style="margin-top:7px" onclick="copyWifi()">Copy Password</button></div></div>
+ <div class="card"><div class="row"><b>Order summary</b><span class="gold" id="trackAmount">Rs 0</span></div><div id="trackItems" class="muted" style="margin-top:9px;line-height:1.8">Your order items will appear here.</div></div>
+</section>
+
+<section id="bill" class="screen">
+ <div class="hero"><div class="eyebrow">A golden dining experience</div><h2>Your Bill</h2><p>Table 05 · Love Birds Cafe</p></div>
+ <div class="card"><div class="row"><b>Order #128</b><span class="muted">Dine-in</span></div><div id="billItems"></div><div class="billline"><span>Subtotal</span><b id="subtotal">Rs 0</b></div><div class="billline"><span>GST (5%)</span><b id="gst">Rs 0</b></div><div class="billline billtotal"><span>Total</span><span id="grandTotal">Rs 0</span></div></div>
+ <div class="card"><h3>Choose payment method</h3><div class="paygrid"><button class="pay selected" onclick="selectPay(this,'Online')">▣ Online</button><button class="pay" onclick="selectPay(this,'Cash')">₹ Cash</button><button class="pay" onclick="selectPay(this,'Counter')">▤ Counter</button></div><button class="action primary" onclick="payNow()">PAY NOW →</button><div id="paymentNotice" class="notice"></div></div>
+ <button class="action" onclick="go('tracking')">Track My Order</button>
+</section>
+
+<section id="kitchen" class="screen">
+ <div class="hero"><div class="eyebrow">Kitchen operations</div><h2>Kitchen Display</h2><p>No slips, No confusion.</p></div>
+ <div class="kanban">
+  <div class="lane"><h4>● NEW</h4><div class="ticket"><b>#128 · Table 05</b><p>1 Burger</p><p>1 Cold Coffee</p><button onclick="moveTicket(this,'COOKING')">Start cooking</button></div><div class="ticket"><b>#127 · Table 03</b><p>2 Dosa</p><p>1 Masala Chai</p><button onclick="moveTicket(this,'COOKING')">Start cooking</button></div></div>
+  <div class="lane"><h4>◉ COOKING</h4><div class="ticket"><b>#126 · Table 08</b><p>1 Pizza</p><p>1 Fried Rice</p><button onclick="moveTicket(this,'READY')">Mark ready</button></div></div>
+  <div class="lane"><h4>✓ READY</h4><div class="ticket"><b>#125 · Table 02</b><p>1 Manchurian</p><p>1 Cold Coffee</p><span class="stockout">READY TO SERVE</span></div></div>
+ </div>
+</section>
+
+<section id="owner" class="screen">
+ <div class="hero"><div class="eyebrow">Business overview</div><h2>Owner Dashboard</h2><p>Your cafe at a glance · Today</p></div>
+ <div class="stats"><div class="stat"><small>Today's Orders</small><strong>48</strong></div><div class="stat"><small>Tables Busy</small><strong>7/12</strong></div><div class="stat"><small>Today's Sales</small><strong>Rs 15,078</strong></div><div class="stat"><small>Customer Rating</small><strong>★ 4.7</strong></div></div>
+ <div class="card" style="margin-top:13px"><div class="row"><h3>Sales by Hour</h3><span class="muted">Today · Rs</span></div><div class="chart"><div class="barwrap"><div class="bar" style="height:28%"></div><small>10 AM</small></div><div class="barwrap"><div class="bar" style="height:48%"></div><small>12 PM</small></div><div class="barwrap"><div class="bar" style="height:72%"></div><small>2 PM</small></div><div class="barwrap"><div class="bar" style="height:55%"></div><small>4 PM</small></div><div class="barwrap"><div class="bar" style="height:88%"></div><small>6 PM</small></div><div class="barwrap"><div class="bar" style="height:100%"></div><small>8 PM</small></div><div class="barwrap"><div class="bar" style="height:65%"></div><small>10 PM</small></div></div></div>
+ <div class="card"><h3>Top Dishes</h3><div class="dishrow"><span>1. Burger</span><b class="gold">18 sold</b></div><div class="dishrow"><span>2. Dosa</span><b class="gold">15 sold</b></div><div class="dishrow"><span>3. Cold Coffee</span><b class="gold">12 sold</b></div></div>
+ <div class="card"><h3>Live Orders</h3><div class="liverow"><b>#128 · Table 05</b><span class="gold">New</span></div><div class="liverow"><b>#127 · Table 03</b><span style="color:#e9bd54">Cooking</span></div><div class="liverow"><b>#126 · Table 08</b><span style="color:var(--green)">Ready</span></div></div>
+ <div class="card"><h3>Stock Control</h3><p class="muted">Switch an item OFF to hide ordering and show OUT OF STOCK.</p><div id="stockList"></div></div>
+ <div class="card"><div class="row"><h3>Daily Sales Report</h3><span class="pill">TODAY</span></div><div class="row"><div><div class="muted">Gross sales</div><div class="big gold">Rs 15,078</div></div><div style="text-align:right"><div class="muted">Orders completed</div><div class="big">48</div></div></div><p class="muted">Average order value: Rs 314.13 · Customer rating: 4.7/5</p><button class="action" onclick="window.print()">Print Daily Report</button></div>
+</section>
+
+<section id="review" class="screen">
+ <div class="card review"><div class="eyebrow">Thank you for dining with us</div><div class="stars">★★★★★</div><h2>Excellent</h2><p>We hope your time at Love Birds Cafe was special.<br>Your feedback helps us serve you better.</p><button class="action primary" onclick="window.open('https://www.google.com/search?q=Love+Birds+Cafe+Prayagraj+reviews','_blank')">Review us on Google - Write a review ↗</button><p class="muted" style="margin-top:16px">Made with love at Love Birds Cafe ♡</p></div>
+</section>
+</div>
+
+<nav class="bottomnav">
+ <button class="navbtn active" data-screen="menu" onclick="go('menu')"><span>☷</span>Menu</button>
+ <button class="navbtn" data-screen="tracking" onclick="go('tracking')"><span>◷</span>Track</button>
+ <button class="navbtn" data-screen="bill" onclick="go('bill')"><span>▤</span>Bill</button>
+ <button class="navbtn" data-screen="kitchen" onclick="go('kitchen')"><span>♨</span>Kitchen</button>
+ <button class="navbtn" data-screen="owner" onclick="go('owner')"><span>▥</span>Owner</button>
+ <button class="navbtn" data-screen="review" onclick="go('review')"><span>★</span>Review</button>
+</nav>
+<div id="toast" class="toast"></div>
+<script>
+const dishes=[
+ {name:'Dosa',price:80,cat:'Mains',img:'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=85'},
+ {name:'Burger',price:90,cat:'Starters',img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85'},
+ {name:'Pizza',price:150,cat:'Mains',img:'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85'},
+ {name:'Manchurian',price:120,cat:'Starters',img:'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=85'},
+ {name:'Fried Rice',price:110,cat:'Mains',img:'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=85'},
+ {name:'Masala Chai',price:30,cat:'Drinks',img:'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=85'},
+ {name:'Cold Coffee',price:120,cat:'Drinks',img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85'}
+];
+let cart={},category='All',payment='Online',stock={};
+dishes.forEach(d=>stock[d.name]=true);
+function renderMenu(){
+ const q=(document.getElementById('search')?.value||'').toLowerCase();
+ const list=dishes.filter(d=>(category==='All'||d.cat===category)&&d.name.toLowerCase().includes(q));
+ document.getElementById('menuGrid').innerHTML=list.map(d=>`<article class="food"><img src="${d.img}" alt="${d.name}" onerror="this.src='https://placehold.co/600x400/1b1b1b/e8b83f?text=${encodeURIComponent(d.name)}'"><div class="food-body"><h4>${d.name}</h4><div class="food-foot"><span class="price">Rs ${d.price}</span>${stock[d.name]?`<button class="add" onclick="addItem('${d.name}')">ADD +</button>`:`<span class="stockout">OUT OF STOCK</span>`}</div></div></article>`).join('')||'<p class="muted">No dishes found.</p>';
+ updateCart();
+}
+function setCategory(c,el){category=c;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderMenu()}
+function addItem(n){cart[n]=(cart[n]||0)+1;renderMenu();toast(n+' added to your order')}
+function subtotal(){return Object.entries(cart).reduce((s,[n,q])=>s+dishes.find(d=>d.name===n).price*q,0)}
+function updateCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=count+' item'+(count===1?'':'s');document.getElementById('cartTotal').textContent='Total: Rs '+subtotal();renderBill()}
+function renderBill(){
+ const entries=Object.entries(cart);document.getElementById('billItems').innerHTML=entries.length?entries.map(([n,q])=>`<div class="billline"><span>${q}x ${n}</span><b>Rs ${dishes.find(d=>d.name===n).price*q}</b></div>`).join(''):'<p class="muted">Your cart is empty. Add items from the menu.</p>';
+ let sub=subtotal(),tax=Math.round(sub*.05),total=sub+tax;document.getElementById('subtotal').textContent='Rs '+sub;document.getElementById('gst').textContent='Rs '+tax;document.getElementById('grandTotal').textContent='Rs '+total;
+ document.getElementById('trackAmount').textContent='Rs '+total;document.getElementById('trackItems').innerHTML=entries.map(([n,q])=>`${q} × ${n}`).join('<br>')||'Your order items will appear here.';
+}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));if(id==='bill')renderBill();window.scrollTo({top:0,behavior:'smooth'})}
+function selectPay(el,p){payment=p;document.querySelectorAll('.pay').forEach(b=>b.classList.remove('selected'));el.classList.add('selected')}
+function payNow(){if(!Object.keys(cart).length){toast('Please add items to your order first');go('menu');return}const box=document.getElementById('paymentNotice');box.style.display='block';if(payment==='Online'){box.textContent='Processing... Payment Done';}else{box.textContent=payment==='Cash'?'Cash payment selected. Please pay the waiter.':'Please complete your payment at the counter.'}toast(payment==='Online'?'Payment Done':'Payment option selected');}
+function showNotice(id,msg){const e=document.getElementById(id);e.style.display='block';if(msg)e.textContent=msg}
+function copyWifi(){if(navigator.clipboard){navigator.clipboard.writeText('lovebirds123').then(()=>toast('WiFi password copied')).catch(()=>toast('Password: lovebirds123'))}else toast('Password: lovebirds123')}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.style.display='none',2200)}
+function moveTicket(btn,lane){let ticket=btn.parentElement;btn.remove();ticket.querySelector('b').insertAdjacentHTML('beforeend',` <span style="color:var(--gold)">· ${lane}</span>`);document.querySelectorAll('.lane').forEach(l=>{if(l.querySelector('h4').textContent.includes(lane)){l.appendChild(ticket)}});toast('Order moved to '+lane)}
+function renderStock(){document.getElementById('stockList').innerHTML=dishes.map(d=>`<div class="stockrow"><span>${d.name}</span><div style="display:flex;align-items:center;gap:9px"><small class="${stock[d.name]?'gold':'stockout'}">${stock[d.name]?'AVAILABLE':'OUT OF STOCK'}</small><button class="toggle ${stock[d.name]?'on':''}" aria-label="Toggle ${d.name}" onclick="toggleStock('${d.name}')"></button></div></div>`).join('')}
+function toggleStock(n){stock[n]=!stock[n];renderStock();renderMenu();toast(n+(stock[n]?' is available':' marked out of stock'))}
+let seconds=899;setInterval(()=>{if(seconds>0)seconds--;let m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');document.getElementById('timer').textContent=m+':'+s;if(seconds===0){document.getElementById('prepStep').classList.add('done')}},1000);
+renderStock();renderMenu();
+</script>
+</body>
+</html>
